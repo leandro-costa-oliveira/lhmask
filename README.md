@@ -2,11 +2,6 @@
 
 Biblioteca com funções para formatação de dados.
 
-### Formatos Suportados:
-
-CEP: 12.123-000
-CNPJ: 12.123.456/0001-00
-CPF: 123.456.789-00
 CPF/CNPJ: Retorna no CPF ou CNPJ de Acordo com o Tamanho da Entrada.
 Conta Bancária: 1234-5
 
@@ -15,8 +10,15 @@ Conta Bancária: 1234-5
 ```js
 import { formatarCep } from 'lhmask';
 
-console.log(formatarCep('12345000')); 
+console.log(formatarCep('12345000'));  // Saída: 12.345-000
 
-// logs: 12.345-000
+console.log(formatarCnpj('12123456000100'));  // Saída 12.123.456/0001-00
 
+console.log(formatarCpf('12345678900'));  // Saída: 123.456.789-00
+
+console.log(formatarCpfCnpj('12123456000100'));  // Saída 12.123.456/0001-00
+
+console.log(formatarCpfCnpj('12345678900'));  // Saída: 123.456.789-00
+
+console.log(formatarContaBancaria('12345'));  // Saída: 1234-5
 ```
