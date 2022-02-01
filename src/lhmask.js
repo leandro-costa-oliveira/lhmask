@@ -2,7 +2,7 @@ module.exports = {
     // Entrada: 12345000 Saída: 12.345-000
     formatarCep(txt) {
         const soNumeros = `${txt}`.replace(/[^\d]/g, '')
-        if (!soNumeros) onChange(soNumeros);
+        if (!soNumeros) return soNumeros;
 
         let cep = '';
         cep += soNumeros.slice(0, 2);
@@ -17,7 +17,7 @@ module.exports = {
     // Entrada: 12345678000100 Saida: 12.345.678/0001-00
     formatarCnpj(txt) {
         const soNumeros = `${txt}`.replace(/[^\d]/g, '')
-        if (!soNumeros) onChange(soNumeros);
+        if (!soNumeros) return soNumeros;
 
         let cnpj = '';
         cnpj += soNumeros.slice(0, 2)
@@ -35,5 +35,46 @@ module.exports = {
             cnpj += '-' + soNumeros.slice(12, 14)
 
         return cnpj
+    },
+    // Entrada: 12345678900 Saída: 123.456.789-00
+    formatarCpf(txt) {
+        const soNumeros = `${txt}`.replace(/[^\d]/g, '')
+        if (!soNumeros) return soNumeros;
+
+        let cpf = '';
+        cpf += soNumeros.slice(0, 3)
+
+        if (soNumeros.length > 3)
+            cpf += '.' + soNumeros.slice(3, 6)
+
+        if (soNumeros.length > 6)
+            cpf += '.' + soNumeros.slice(6, 9)
+
+        if (soNumeros.length > 9)
+            cpf += '-' + soNumeros.slice(9, 11)
+
+        return cpf;
+    },
+    formatarCpfCnpj(txt) {
+        const soNumeros = `${txt}`.replace(/[^\d]/g, '')
+        if (soNumeros.length <= 11) {
+            return this.formatarCpf(txt);
+        } else {
+            return this.formatarCnpj(txt);
+        }
+    },
+    // Entrada: 12345 Saída: 1234-5
+    formatarContaBancaria(txt) {
+        const soNumeros = e.target.value.replace(/[^\d]/g, '')
+        if (!soNumeros) return soNumeros;
+
+        let conta = '';
+        if (soNumeros.length > 1) {
+            conta = soNumeros.slice(0, soNumeros.length - 1) + '-' + soNumeros[soNumeros.length - 1];
+        } else {
+            conta = soNumeros;
+        }
+
+        return conta;
     }
 }
