@@ -1,6 +1,6 @@
 {
   "name": "lhmask",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "Biblioteca com funções para formatação de dados.",
   "main": "src/lhmask.js",
   "scripts": {
