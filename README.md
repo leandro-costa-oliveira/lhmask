@@ -3,7 +3,6 @@
 Biblioteca com funções para formatação de dados.
 
 CPF/CNPJ: Retorna no CPF ou CNPJ de Acordo com o Tamanho da Entrada.
-Conta Bancária: 1234-5
 
 ### Exemplos
 
