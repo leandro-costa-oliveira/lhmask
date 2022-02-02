@@ -20,4 +20,8 @@ console.log(formatarCpfCnpj('12123456000100'));  // Saída 12.123.456/0001-00
 console.log(formatarCpfCnpj('12345678900'));  // Saída: 123.456.789-00
 
 console.log(formatarContaBancaria('12345'));  // Saída: 1234-5
+
+// Retorna no formado especificado pela string.
+// possíveis valores: cep, cpf, cnpj, cpfcnpj, contabancaria.
+console.log(formatarValor("12345", "contabancaria")); // Saída: 1234-5
 ```

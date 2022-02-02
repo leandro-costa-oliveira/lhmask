@@ -81,7 +81,19 @@ function formatarContaBancaria(txt) {
     return conta;
 }
 
+function formatarValor({ valor, formato }) {
+    switch (formato) {
+        case 'cep': return formatarCep(valor);
+        case 'cpf': return formatarCpf(valor);
+        case 'cnpj': return formatarCnpj(valor);
+        case 'cpfcnpj': return formatarCpfCnpj(valor);
+        case 'contabancaria': return formatarContaBancaria(valor);
+        default:
+            return valor;
+    }
+}
+
 module.exports = {
     formatarCep, formatarCnpj, formatarCpf, formatarCpfCnpj,
-    formatarContaBancaria
+    formatarContaBancaria, formatarValor
 }
