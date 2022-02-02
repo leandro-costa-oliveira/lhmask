@@ -81,7 +81,7 @@ function formatarContaBancaria(txt) {
     return conta;
 }
 
-function formatarValor({ valor, formato }) {
+function formatarValor(valor, formato) {
     switch (formato) {
         case 'cep': return formatarCep(valor);
         case 'cpf': return formatarCpf(valor);
