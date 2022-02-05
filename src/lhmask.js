@@ -81,6 +81,55 @@ function formatarContaBancaria(txt) {
     return conta;
 }
 
+
+
+function formatarTelefone(txt) {
+    const soNumeros = `${txt}`.replace(/[^\d]/g, '')
+    if (!soNumeros) onChange(soNumeros);
+
+    let tel = '';
+    if (soNumeros.length === 1) {
+        if (+soNumeros[0] === 0) {
+            tel = soNumeros;
+        } else {
+            tel = '(' + soNumeros;
+        }
+    } else if (soNumeros.length === 2) {
+        if (+soNumeros[0] === 0 && +soNumeros[1] === 8) {
+            tel = soNumeros;
+        } else {
+            tel = '(' + soNumeros;
+        }
+    } else if (soNumeros.length > 2) {
+        if (+soNumeros[2] === 9) { // CELULAR
+            tel = '(' + soNumeros.slice(0, 2) + ')';
+            if (soNumeros.length > 2)
+                tel += soNumeros.slice(2, 7);
+
+            if (soNumeros.length > 7)
+                tel += '-' + soNumeros.slice(7, 11);
+        } else { // TELEFONE FIXO OU 0800
+            if (+soNumeros[0] === 0 && +soNumeros[1] === 8) { // 0800
+                tel = soNumeros.slice(0, 4);
+                if (soNumeros.length > 4)
+                    tel += '-' + soNumeros.slice(4, 7);
+                if (soNumeros.length > 7)
+                    tel += '-' + soNumeros.slice(7, 11);
+            } else {
+                tel = '(' + soNumeros.slice(0, 2) + ')';
+                if (soNumeros.length > 2)
+                    tel += soNumeros.slice(2, 6);
+
+                if (soNumeros.length > 6)
+                    tel += '-' + soNumeros.slice(6, 10);
+            }
+        }
+    }
+
+    return tel;
+}
+
+
 function formatarValor(valor, formato) {
     switch (formato) {
         case 'cep': return formatarCep(valor);
@@ -88,6 +137,7 @@ function formatarValor(valor, formato) {
         case 'cnpj': return formatarCnpj(valor);
         case 'cpfcnpj': return formatarCpfCnpj(valor);
         case 'contabancaria': return formatarContaBancaria(valor);
+        case 'telefone': return formatarTelefone(valor);
         default:
             return valor;
     }
@@ -95,5 +145,6 @@ function formatarValor(valor, formato) {
 
 module.exports = {
     formatarCep, formatarCnpj, formatarCpf, formatarCpfCnpj,
-    formatarContaBancaria, formatarValor
+    formatarContaBancaria, formatarTelefone,
+    formatarValor
 }
