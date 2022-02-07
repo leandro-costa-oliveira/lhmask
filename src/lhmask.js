@@ -68,7 +68,7 @@ function formatarCpfCnpj(txt) {
 
 // Entrada: 12345 Saída: 1234-5
 function formatarContaBancaria(txt) {
-    const soNumeros = `${txt}`.replace(/[^\d]/g, '')
+    const soNumeros = `${txt}`.replace(/[^\dxX]/g, '')
     if (!soNumeros) return soNumeros;
 
     let conta = '';

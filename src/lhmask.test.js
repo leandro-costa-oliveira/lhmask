@@ -22,7 +22,11 @@ const testes = {
     },
     'contabancaria': {
         'fnName': "formatarContaBancaria",
-        'valores': [['1234-5', '1234-5']]
+        'valores': [
+            ['12345', '1234-5'],
+            ['12345x', '12345-x'],
+            ['12345X', '12345-X']
+        ]
     },
     'telefone': {
         'fnName': 'formatarTelefone',
