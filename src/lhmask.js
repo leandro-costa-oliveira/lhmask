@@ -85,7 +85,7 @@ function formatarContaBancaria(txt) {
 
 function formatarTelefone(txt) {
     const soNumeros = `${txt}`.replace(/[^\d]/g, '')
-    if (!soNumeros) onChange(soNumeros);
+    if (!soNumeros) return soNumeros;
 
     let tel = '';
     if (soNumeros.length === 1) {
