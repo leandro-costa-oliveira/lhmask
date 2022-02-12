@@ -138,6 +138,8 @@ function formatarValor(valor, formato) {
         case 'cpfcnpj': return formatarCpfCnpj(valor);
         case 'contabancaria': return formatarContaBancaria(valor);
         case 'telefone': return formatarTelefone(valor);
+        case 'int': return parseInt(valor);
+        case 'float': return parseFloat(valor);
         default:
             return valor;
     }
