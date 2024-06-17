@@ -1,9 +1,8 @@
 {
   "name": "lhmask-dev",
-  "version": "1.1.5",
+  "version": "1.1.7",
   "description": "Biblioteca com funções para formatação de dados.",
   "main": "src/lhmask.js",
-  "type": "module",
   "scripts": {
     "build": "tsc",
     "test": "node --expose-gc ./node_modules/.bin/jest --forceExit --ci -w=1 --logHeapUsage --coverage",
