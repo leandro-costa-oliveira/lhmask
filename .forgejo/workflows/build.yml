@@ -49,7 +49,7 @@ jobs:
   check-version:
     runs-on: docker
     container:
-      image: ubuntu:latest
+      image: node:20-alpine
     outputs:
       version_changed: ${{ steps.check.outputs.version_changed }}
     steps:
@@ -60,6 +60,7 @@ jobs:
       - name: Verificar mudança de versão no package.json
         id: check
         run: |
+          apk add git jq
           OLD_VERSION=$(git show HEAD^:package.json | jq -r '.version')
           NEW_VERSION=$(jq -r '.version' package.json)
           echo "Versão anterior: $OLD_VERSION"
