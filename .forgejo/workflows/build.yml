@@ -49,7 +49,7 @@ jobs:
   check-version:
     runs-on: docker
     container:
-      image: ubuntu-latest
+      image: ubuntu:latest
     outputs:
       version_changed: ${{ steps.check.outputs.version_changed }}
     steps:
