@@ -70,8 +70,8 @@ jobs:
         env:
           NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
   publish-production:
-    runs-on: ubuntu-latest
-    needs: build-and-test
+    runs-on: docker
+    needs: prepare-package
     container:
       image: node:20-alpine
     if: github.ref == 'refs/heads/master'
@@ -92,3 +92,11 @@ jobs:
           npm publish
         env:
           NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+  finish-deploy:
+    runs-on: docker
+    needs: prepare-package
+    steps:
+      - name: Publish to NPM (production)
+        run: |
+          echo "OK Done".
