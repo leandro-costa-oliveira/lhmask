@@ -109,7 +109,7 @@ jobs:
       - name: Publish to NPM (staging)
         run: |
           cd lhmask
-          sed -i "s/-dev//g" dist/package.json
+          sed -i "s/-dev//g" package.json
           echo "//registry.npmjs.org/:_authToken=${NPM_TOKEN}" > ~/.npmrc
           npm publish
         env:
