@@ -115,10 +115,15 @@ jobs:
         env:
           NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
 
-  finish-deploy:
+  mirror:
     runs-on: docker
-    needs: [build-and-test, check-version]
     steps:
-      - name: finish
+      - name: Checkout código
+        uses: actions/checkout@v4
+
+      - name: Push para o repositório espelho
         run: |
-          echo "OK Done".
+          git remote add bitbucket https://leandro_costa:${BITBUCKET_TOKEN}@bitbucket.org/leandro_costa/lhmask.git
+          git push --mirror bitbucket
+        env:
+          TOKEN: ${{ secrets.BITBUCKET_TOKEN }}
