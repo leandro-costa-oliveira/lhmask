@@ -126,6 +126,8 @@ jobs:
 
       - name: Checkout código
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # ✅ clone completo
 
       - name: Push para o repositório espelho
         run: |
