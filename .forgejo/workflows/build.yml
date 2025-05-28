@@ -120,12 +120,15 @@ jobs:
     container:
       image: node:20-alpine
     steps:
+      - name: Instalando dependencias
+        run: |
+          apk add git
+
       - name: Checkout código
         uses: actions/checkout@v4
 
       - name: Push para o repositório espelho
         run: |
-          apk add git
           git remote add bitbucket https://leandro_costa:${BITBUCKET_TOKEN}@bitbucket.org/leandro_costa/lhmask.git
           git push --mirror bitbucket
         env:
