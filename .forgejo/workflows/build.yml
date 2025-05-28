@@ -130,6 +130,6 @@ jobs:
       - name: Push para o repositório espelho
         run: |
           git remote add bitbucket https://leandro_costa:${BITBUCKET_TOKEN}@bitbucket.org/leandro_costa/lhmask.git
-          git push --mirror bitbucket
+          git push bitbucket HEAD
         env:
           BITBUCKET_TOKEN: ${{ secrets.BITBUCKET_TOKEN }}
