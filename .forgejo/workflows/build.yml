@@ -129,9 +129,11 @@ jobs:
       - name: Publish to Git
         run: |
           npm config set registry https://git.lhprovedor.com.br/api/packages/leandro/npm/
-          npm config set -- '//git.lhprovedor.com.br/api/packages/leandro/npm/:_authToken' "{{secrets.PACKAGE_PUBLISHER_TOKEN}}"
+          npm config set -- '//git.lhprovedor.com.br/api/packages/leandro/npm/:_authToken' "${NPM_TOKEN}"
           cd lhmask
           npm publish
+        env:
+          NPM_TOKEN: ${{ secrets.PACKAGE_PUBLISHER_TOKEN }}
 
   finish:
     runs-on: docker
