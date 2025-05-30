@@ -125,12 +125,7 @@ jobs:
         with:
           node-version: "20.x"
           registry-url: "https://git.lhprovedor.com.br/leandro/lhmask/packages/npm/"
-      - name: Download lhmask
-        uses: actions/download-artifact@v3
-        with:
-          path: lhmask
-          name: lhmask
-      - name: Publish to NPM (staging)
+      - name: Publish to Git
         run: |
           cd lhmask
           npm publish
