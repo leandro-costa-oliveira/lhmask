@@ -120,6 +120,7 @@ jobs:
     container:
       image: node:20-alpine
     needs: [build-and-test]
+    if: needs.check-version.outputs.version_changed == 'true'
     steps:
       - name: Download lhmask
         uses: actions/download-artifact@v3
@@ -132,7 +133,6 @@ jobs:
           cd lhmask
           sed -i "s/-dev//g" package.json
       - name: Publish to Git
-        if: needs.check-version.outputs.version_changed == 'true'
         run: |
           npm config set registry https://git.lhprovedor.com.br/api/packages/leandro/npm/
           npm config set -- '//git.lhprovedor.com.br/api/packages/leandro/npm/:_authToken' "${NPM_TOKEN}"
@@ -143,7 +143,7 @@ jobs:
 
   finish:
     runs-on: docker
-    needs: [publish-staging, publish-production, publish-git]
+    needs: [publish-staging, publish-production, publish-git, build-and-test]
     container:
       image: node:20-alpine
     steps:
