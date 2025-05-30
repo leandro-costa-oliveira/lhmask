@@ -123,11 +123,3 @@ jobs:
           npm publish
         env:
           NPM_TOKEN: ${{ secrets.PACKAGE_PUBLISHER_TOKEN }}
-
-  finish:
-    runs-on: docker
-    needs: [build-and-test, publish-to-npm, publish-to-git]
-    container:
-      image: node:20-alpine
-    steps:
-      - run: echo Done
