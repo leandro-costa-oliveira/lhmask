@@ -118,7 +118,7 @@ jobs:
   publish-git:
     runs-on: docker
     container:
-      image: ubuntu-latest
+      image: node:20-alpine
     needs: [build-and-test]
     steps:
       - uses: actions/setup-node@v4
@@ -130,6 +130,10 @@ jobs:
         with:
           path: lhmask
           name: lhmask
+      - name: Publish to NPM (staging)
+        run: |
+          cd lhmask
+          npm publish
 
   finish:
     runs-on: docker
