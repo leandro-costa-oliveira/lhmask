@@ -10,7 +10,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+ssh://git@bitbucket.org/leandro_costa/lhmask.git"
+    "url": "https://git.lhprovedor.com.br/leandro/lhmask.git"
   },
   "keywords": [],
   "author": "",
