@@ -118,7 +118,7 @@ jobs:
   publish-git:
     runs-on: docker
     container:
-      image: ubuntu:latest
+      image: ubuntu-latest
     needs: [build-and-test]
     steps:
       - uses: actions/setup-node@v4
