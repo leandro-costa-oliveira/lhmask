@@ -117,8 +117,8 @@ jobs:
 
       - name: Publish to Git
         run: |
-          npm config set registry https://git.lhprovedor.com.br/api/packages/leandro/npm/
-          npm config set -- '//git.lhprovedor.com.br/api/packages/leandro/npm/:_authToken' "${NPM_TOKEN}"
+          npm config set registry https://git.lhprovedor.com.br/api/packages/Altsoft/npm/
+          npm config set -- '//git.lhprovedor.com.br/api/packages/Altsoft/npm/:_authToken' "${NPM_TOKEN}"
           cd lhmask
           npm publish
         env:
